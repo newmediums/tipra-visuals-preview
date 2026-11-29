@@ -132,6 +132,9 @@
   const mast = document.querySelector(".mast");
   const fitMast = () => mast && document.documentElement.style.setProperty("--mast", mast.getBoundingClientRect().height + "px");
   fitMast(); addEventListener("resize", fitMast);
+  // at the very top nothing sits under the bar, so the fade stays off and the green panel keeps its crisp curved edge
+  const atTop = () => document.documentElement.classList.toggle("scrolled", scrollY > 6);
+  atTop(); addEventListener("scroll", atTop, { passive: true });
   let swiped = false;
   cards.forEach((c, i) => c.addEventListener("click", e => {
     if (swiped) { e.preventDefault(); swiped = false; return; }

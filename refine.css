@@ -116,3 +116,7 @@ html[data-green="c"]{--green:#3b8a5f;--green-hover:#31744f}
 .work-item .expand-sign{display:none!important}
 .work-filters button{border-color:transparent!important;background:#efe1cd!important;color:var(--ink)!important}
 .work-filters button[aria-pressed=true]{background:var(--green)!important;color:#fbf8f2!important}
+
+/* the fade under the bar only shows once the page has scrolled */
+body:before{opacity:0;transition:opacity .35s ease}
+html.scrolled body:before{opacity:1}
