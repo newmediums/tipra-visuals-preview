@@ -1,0 +1,75 @@
+/* Moving backgrounds for the two curved panels. Three versions to choose from: ?bg=aurora (default), ?bg=light, ?bg=wash.
+   Everything moves with transform or opacity only, and stops when the panel is off screen. */
+.panel-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
+.panel-glow i{position:absolute;display:block;will-change:transform}
+/* fine moving film grain over every version */
+.panel-glow:after{content:"";position:absolute;inset:-50%;opacity:.09;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+/* a soft light veil behind the headline keeps the words crisp */
+.panel-glow:before{content:"";position:absolute;left:50%;top:-8%;width:min(80rem,95%);height:58%;transform:translateX(-50%);background:radial-gradient(closest-side,#fbf8f2e6,#fbf8f200);z-index:2}
+
+/* 1. Aurora: big fields of green, gold and copper drifting and mixing */
+html:not([data-bg]) .panel-glow i,html[data-bg=aurora] .panel-glow i{border-radius:50%;animation:aurora 22s ease-in-out infinite alternate;mix-blend-mode:multiply}
+html:not([data-bg]) .panel-glow i:nth-child(1),html[data-bg=aurora] .panel-glow i:nth-child(1){width:70vw;height:70vw;left:-22vw;top:10%;background:radial-gradient(closest-side,#2d6a4f7a,#2d6a4f00);animation-duration:24s}
+html:not([data-bg]) .panel-glow i:nth-child(2),html[data-bg=aurora] .panel-glow i:nth-child(2){width:64vw;height:64vw;right:-20vw;top:-6%;background:radial-gradient(closest-side,#d3ad6eaa,#d3ad6e00);animation-duration:19s;animation-delay:-7s}
+html:not([data-bg]) .panel-glow i:nth-child(3),html[data-bg=aurora] .panel-glow i:nth-child(3){width:78vw;height:52vw;left:12vw;bottom:-26vw;background:radial-gradient(closest-side,#c8875a80,#c8875a00);animation-duration:27s;animation-delay:-13s}
+html:not([data-bg]) .panel-glow i:nth-child(4),html[data-bg=aurora] .panel-glow i:nth-child(4){width:46vw;height:46vw;left:34vw;top:20%;background:radial-gradient(closest-side,#8fbf9e66,#8fbf9e00);animation-duration:17s;animation-delay:-4s}
+@keyframes aurora{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+  33%{transform:translate3d(14vw,-6vw,0) scale(1.18) rotate(20deg)}
+  66%{transform:translate3d(-10vw,7vw,0) scale(.88) rotate(-12deg)}
+  100%{transform:translate3d(8vw,3vw,0) scale(1.1) rotate(8deg)}
+}
+
+/* 2. Projector light: soft beams sweeping slowly across, warm gold and green */
+html[data-bg=light] .panel-glow{background:radial-gradient(ellipse at 50% 120%,#e9c8a166,#e9c8a100 60%)}
+html[data-bg=light] .panel-glow i{top:-60%;width:38vw;height:240%;left:calc(var(--x) - 19vw);transform-origin:50% 0;border-radius:40%;filter:blur(30px);animation:beam 16s ease-in-out infinite alternate}
+html[data-bg=light] .panel-glow i:nth-child(1){--x:12%;background:linear-gradient(#d3ad6e00,#d3ad6e8c 45%,#d3ad6e00);animation-duration:17s}
+html[data-bg=light] .panel-glow i:nth-child(2){--x:38%;background:linear-gradient(#2d6a4f00,#2d6a4f5c 45%,#2d6a4f00);animation-duration:21s;animation-delay:-6s}
+html[data-bg=light] .panel-glow i:nth-child(3){--x:64%;background:linear-gradient(#c8875a00,#c8875a70 45%,#c8875a00);animation-duration:15s;animation-delay:-11s}
+html[data-bg=light] .panel-glow i:nth-child(4){--x:88%;background:linear-gradient(#8fbf9e00,#8fbf9e6b 45%,#8fbf9e00);animation-duration:19s;animation-delay:-3s}
+@keyframes beam{0%{transform:rotate(-24deg) scaleX(.8);opacity:.55}50%{opacity:1}100%{transform:rotate(22deg) scaleX(1.25);opacity:.65}}
+
+/* 3. Colour wash: one slow swirl of green, gold, cream and copper under a soft veil */
+html[data-bg=wash] .panel-glow i{display:none}
+html[data-bg=wash] .panel-glow i:nth-child(1){display:block;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;border-radius:50%;
+  background:conic-gradient(from 0deg,#2d6a4f66,#d3ad6e88,#f6ecdf00,#c8875a77,#8fbf9e66,#f6ecdf00,#2d6a4f66);filter:blur(60px);animation:wash 40s linear infinite}
+@keyframes wash{to{transform:rotate(360deg)}}
+
+.panel-glow.still i,.panel-glow.still:after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.panel-glow i,.panel-glow:after{animation:none}}
+
+/* Panel colour. Default: deep forest green with cream text and gold emphasis. ?panel=sage for a light grey-green. */
+html:not([data-panel=sage]) .opening-reel,html:not([data-panel=sage]) .contact{background:linear-gradient(#1d4535,#183b2d 55%,#13301f)!important;border-color:#2c5a46!important;color:#f4efe6}
+html:not([data-panel=sage]) .opening-reel .metric-title,html:not([data-panel=sage]) .contact h2{color:#f7f1e6}
+html:not([data-panel=sage]) .opening-reel .metric-title em,html:not([data-panel=sage]) .contact h2 em,
+html:not([data-panel=sage]) .opening-reel .figures-list em{color:#dcbc7d}
+html:not([data-panel=sage]) .opening-reel .metric-copy,html:not([data-panel=sage]) .contact p{color:#d3dfd6}
+html:not([data-panel=sage]) .loop-caption span,html:not([data-panel=sage]) .hero-proof small,html:not([data-panel=sage]) .quote-hook small,html:not([data-panel=sage]) .figures-label{color:#a9c0b2}
+html:not([data-panel=sage]) .loop-caption strong,html:not([data-panel=sage]) .hero-proof b,html:not([data-panel=sage]) .quote-hook b,html:not([data-panel=sage]) .figures-list strong{color:#f7f1e6}
+html:not([data-panel=sage]) .loop-caption a,html:not([data-panel=sage]) .quote-hook .quote-hear{color:#dcbc7d}
+html:not([data-panel=sage]) .proof-seam{background:#ffffff26}
+html:not([data-panel=sage]) .figures{border-top-color:#ffffff24}
+html:not([data-panel=sage]) .contact .address{color:#d3dfd6}
+html:not([data-panel=sage]) .contact .pill.dark{background:#dcbc7d!important;color:#13301f}
+html:not([data-panel=sage]) .contact .pill.dark:hover{background:#e7cc93!important}
+html:not([data-panel=sage]) .contact .pill.line{background:#ffffff1f!important;color:#f7f1e6!important}
+html:not([data-panel=sage]) .loop-floor{background:radial-gradient(ellipse,#00000066 0%,#0000002a 44%,transparent 70%)}
+/* on the dark green the moving light glows rather than tints */
+html:not([data-panel=sage]) .panel-glow i{mix-blend-mode:screen!important;opacity:.5}
+html:not([data-panel=sage]) .panel-glow:before{background:radial-gradient(closest-side,#183b2dd9,#183b2d00)}
+html:not([data-panel=sage]) .panel-glow:after{mix-blend-mode:soft-light;opacity:.16}
+html:not([data-panel=sage]) .book{border-color:#2c5a46}
+/* light grey-green alternative */
+html[data-panel=sage] .opening-reel,html[data-panel=sage] .contact{background:linear-gradient(#f0f5f0,#e5eee7 55%,#d8e5db)!important;border-color:#cfdcd2!important}
+html[data-panel=sage] .panel-glow:before{background:radial-gradient(closest-side,#f0f5f0e6,#f0f5f000)}
+
+/* on forest green the warm lights turned olive; the moving light stays in the greens and teals */
+html:not([data-panel=sage]):not([data-bg]) .panel-glow i:nth-child(2),html:not([data-panel=sage])[data-bg=aurora] .panel-glow i:nth-child(2){background:radial-gradient(closest-side,#6fae8f80,#6fae8f00)}
+html:not([data-panel=sage]):not([data-bg]) .panel-glow i:nth-child(3),html:not([data-panel=sage])[data-bg=aurora] .panel-glow i:nth-child(3){background:radial-gradient(closest-side,#2f8379a0,#2f837900)}
+html:not([data-panel=sage]) .panel-glow i{opacity:.42}
+/* the second button on green reads as a button */
+html:not([data-panel=sage]) .contact .pill.line{box-shadow:inset 0 0 0 1.5px #f7f1e6b3}
+html:not([data-panel=sage]) .contact .pill.line:hover{background:#f7f1e6!important;color:#13301f!important}
